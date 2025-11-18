@@ -1,0 +1,51 @@
+name: medcub
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  page_transition: ^2.2.1
+  get: ^4.7.2
+  dio: ^5.9.0
+  shared_preferences: ^2.5.3
+  stream_chat_flutter_core: ^9.19.0
+  stream_chat_flutter: ^9.19.0
+  responsive_builder: ^0.7.1
+  stream_chat_localizations: ^9.19.0
+  image_picker: ^1.2.0
+  stream_chat_persistence: ^9.19.0
+  sqflite: ^2.4.2
+  permission_handler: ^12.0.1
+  flutter_riverpod: ^3.0.3
+  riverpod_annotation: ^3.0.3
+  pin_code_fields: ^8.0.1
+  fluttertoast: ^9.0.0
+  flutter_localizations:
+    sdk: flutter
+  
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assest/images/
+
+# Localization must be OUTSIDE flutter:
+l10n:
+  arb-dir: lib/l10n
+  template-arb-file: app_en.arb
+  output-localization-file: app_localizations.dart

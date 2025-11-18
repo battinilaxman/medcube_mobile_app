@@ -1,0 +1,52 @@
+{
+  "welcome": "Welcome",
+  "loginSubtitle": "Please log in using the credentials you already created on the MedCube platform.",
+  "emailHint": "Your email address",
+  "passwordHint": "Your password",
+  "forgotPassword": "Forgot Password?",
+  "nextButton": "Next",
+
+  "fpTitle": "Forgot Password?",
+  "fpSubtitle": "Enter your registered email. We’ll send a verification code.",
+  "fpEmailhint": "Enter your email",
+  "fpSendotp": "Send OTP",
+
+  "rpTitle": "Create New Password",
+  "rpSubtitle": "Enter OTP sent to {email}",
+
+  "rpNewPasswordHint": "Enter new password",
+  "rpConfirmPasswordHint": "Confirm password",
+  "rpContinue": "Continue",
+  "homeWelcome": "Welcome {name}!",
+  "homeAcceptedTransport": "You have accepted a transport:",
+  "homeRequestedTransport": "You are requested for a transport:",
+  
+  "navHome": "Home",
+  "navTransports": "Transports",
+  "navMessages": "Messages",
+  "notificationTitle": "Notifications",
+  "notificationEnable": "Please enable notifications on your phone.",
+  "notificationMessage": "This will allow you to see when you get new messages.",
+  "notificationNext": "Next",
+
+  "tsCaseReference": "Case Reference SN3846",
+  "tsTransportNumber": "Transport #000000214",
+
+  "tsOverview": "Transport Overview",
+  "tsMedicalInformation": "Medical Information",
+  "tsRepatriationInformation": "Repatriation Information",
+  "tsTravelPlan": "Travel Plan",
+
+  "tsMissionTimeline": "Mission Timeline:",
+  "tsInProgress": "IN PROGRESS (10%)",
+  "tsEscortFlying": "Escort flying to pickup city",
+
+  "tsUpdate": "Update",
+  "tsEscort": "Escort",
+  "tsEscortName": "John Connor (Escort Nurse)",
+  "tsPortableOxygen": "Portable oxygen",
+
+  "tsEscortFlight": "Escort Flight",
+  "tsViewDetails": "View Details"
+
+}

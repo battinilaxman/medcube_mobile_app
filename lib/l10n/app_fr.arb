@@ -1,0 +1,52 @@
+{
+  "welcome": "Bienvenue",
+  "loginSubtitle": "Connectez-vous avec les informations que vous avez créées sur la plateforme MedCube.",
+  "emailHint": "Votre adresse e-mail",
+  "passwordHint": "Votre mot de passe",
+  "forgotPassword": "Mot de passe oublié ?",
+  "nextButton": "Suivant",
+
+  "fpTitle": "Mot de passe oublié ?",
+  "fpSubtitle": "Entrez votre email enregistré. Nous vous enverrons un code de vérification.",
+  "fpEmailhint": "Entrez votre email",
+  "fpSendotp": "Envoyer le code",
+
+  "rpTitle": "Créer un nouveau mot de passe",
+  "rpSubtitle": "Entrez le code envoyé à {email}",
+
+  "rpNewPasswordHint": "Entrez le nouveau mot de passe",
+  "rpConfirmPasswordHint": "Confirmez le mot de passe",
+  "rpContinue": "Continuer",
+  "homeWelcome": "Bienvenue {name}!",
+  "homeAcceptedTransport": "Vous avez accepté un transport :",
+  "homeRequestedTransport": "Vous êtes demandé pour un transport :",
+
+  "navHome": "Accueil",
+  "navTransports": "Transports",
+  "navMessages": "Messages",
+  "notificationTitle": "Notifications",
+  "notificationEnable": "Veuillez activer les notifications sur votre téléphone.",
+  "notificationMessage": "Cela vous permettra de voir lorsque vous recevez de nouveaux messages.",
+  "notificationNext": "Suivant",
+
+   "tsCaseReference": "Référence du dossier SN3846",
+  "tsTransportNumber": "Transport #000000214",
+
+  "tsOverview": "Aperçu du transport",
+  "tsMedicalInformation": "Informations médicales",
+  "tsRepatriationInformation": "Informations de rapatriement",
+  "tsTravelPlan": "Plan de voyage",
+
+  "tsMissionTimeline": "Chronologie de mission :",
+  "tsInProgress": "EN COURS (10%)",
+  "tsEscortFlying": "L’escorte se rend en ville de prise en charge",
+
+  "tsUpdate": "Mettre à jour",
+  "tsEscort": "Escorte",
+  "tsEscortName": "John Connor (Infirmier escorte)",
+  "tsPortableOxygen": "Oxygène portable",
+
+  "tsEscortFlight": "Vol de l’escorte",
+  "tsViewDetails": "Voir les détails"
+
+}
