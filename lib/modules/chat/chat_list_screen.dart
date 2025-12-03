@@ -1,13 +1,14 @@
-import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:collection/collection.dart';
-import 'package:flutter/services.dart';
-import 'package:medcub/modules/service/chat_db_helper.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
-import 'group_chat_bloc.dart';
+import 'package:medcub/core/theme.dart';
+import 'package:medcub/l10n/app_localizations.dart';
 
 class ChannelListScreen extends StatefulWidget {
   final StreamChatClient client;
+
   const ChannelListScreen({super.key, required this.client});
 
   @override
@@ -15,240 +16,146 @@ class ChannelListScreen extends StatefulWidget {
 }
 
 class _ChannelListScreenState extends State<ChannelListScreen> {
-  late GroupChatBloc bloc;
-  late Stream<List<Channel>> _channelsStream;
-
-  final Map<String, bool> _expanded = {
-    'direct': true,
-    'group': true,
-    'role': true,
-  };
+  late Channel alarmCenterChannel;
+  late Channel care4youChannel;
 
   @override
   void initState() {
     super.initState();
-    bloc = GroupChatBloc(widget.client);
-    _setupStream();
-  }
-
-  void _setupStream() {
     final me = widget.client.state.currentUser!.id;
-    _channelsStream = widget.client
-        .queryChannels(
-          filter: Filter.in_('members', [me]),
-          state: true,
-          watch: true,
-          presence: true,
-        )
-        .asyncMap((channels) async {
-          for (final c in channels) {
-            try {
-              await c.query(state: true, watch: true, presence: true);
-            } catch (_) {}
-          }
-          channels.sort((a, b) {
-            final aTime = a.lastMessageAt ?? a.createdAt ?? DateTime(0);
-            final bTime = b.lastMessageAt ?? b.createdAt ?? DateTime(0);
-            return bTime.compareTo(aTime);
-          });
-          return channels;
-        });
+
+    // 🔥 USER "cool-shadow-7" is the ONLY member
+    alarmCenterChannel = widget.client.channel(
+      'messaging',
+      id: 'alarm_center_chat',
+      extraData: {
+        "name": "Alarm Center",
+        "members": [me],
+      },
+    );
+
+    care4youChannel = widget.client.channel(
+      'messaging',
+      id: 'care4you_chat',
+      extraData: {
+        "name": "Care4You",
+        "members": [me],
+      },
+    );
+
+    // 🔥 Create or watch both channels
+    alarmCenterChannel.watch();
+    care4youChannel.watch();
   }
 
   @override
   Widget build(BuildContext context) {
-    final currentUserId = widget.client.state.currentUser!.id;
     return Scaffold(
-      backgroundColor: const Color(0xfff5f6fa),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        title: Row(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Column(
           children: [
-            CircleAvatar(
-              backgroundImage: NetworkImage(
-                widget.client.state.currentUser?.image ??
-                    'https://getstream.io/random_png/?id=$currentUserId',
-              ),
-              radius: 18,
-            ),
-            const SizedBox(width: 10),
-            const Text(
-              'Chats',
-              style: TextStyle(
-                color: Colors.black,
-                fontWeight: FontWeight.bold,
-                fontSize: 20,
+            _header(context),
+
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: Color(0xffE9E9E9)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: 16),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        "Contacts:",
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 12),
+
+                    Expanded(
+                      child: ListView(
+                        children: [
+                          _contactTile("Alarm Center", alarmCenterChannel),
+                          Divider(height: 1, color: Color(0xffeeeeee)),
+                          _contactTile("Care4You", care4youChannel),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
         ),
       ),
-      body: StreamBuilder<List<Channel>>(
-        stream: _channelsStream,
-        builder: (context, snapshot) {
-          if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          final channels = snapshot.data!;
-          if (channels.isEmpty) {
-            return const Center(
-              child: Text('No chats yet', style: TextStyle(color: Colors.grey)),
-            );
-          }
+    );
+  }
 
-          final directChats = channels
-              .where((c) =>
-                  c.extraData['isGroup'] != true &&
-                  !(c.extraData.containsKey('allowed_roles')))
-              .toList();
-          final groupChats = channels
-              .where((c) =>
-                  c.extraData['isGroup'] == true &&
-                  !(c.extraData.containsKey('allowed_roles')))
-              .toList();
-          final roleBasedGroups = channels
-              .where((c) => c.extraData['allowed_roles'] != null)
-              .toList();
+  Widget _header(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
 
-          return ListView(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            children: [
-              _buildSection('Direct Chats', 'direct', directChats, currentUserId),
-              _buildSection('Group Chats', 'group', groupChats, currentUserId),
-              _buildSection('Role-Based Groups', 'role', roleBasedGroups, currentUserId),
-            ],
-          );
-        },
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: Color(0xffeeeeee))),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            t.chatTitle,
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+          ),
+          GestureDetector(
+            onTap: () {},
+            child: Row(
+              children: [
+                Text("Close", style: ThemeConfig.primary12large),
+                SizedBox(width: 4),
+                Icon(Icons.close, size: 18, color: ThemeConfig.appColor),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _buildSection(
-    String title,
-    String key,
-    List<Channel> channels,
-    String currentUserId,
-  ) {
-    if (channels.isEmpty) return const SizedBox.shrink();
-    final expanded = _expanded[key] ?? true;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      child: Card(
-        color: Colors.white,
-        elevation: 2,
-        shadowColor: Colors.grey.shade200,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        child: ExpansionTile(
-          initiallyExpanded: expanded,
-          collapsedBackgroundColor: Colors.white,
-          tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          childrenPadding: const EdgeInsets.only(bottom: 6),
-          iconColor: Colors.blueAccent,
-          onExpansionChanged: (value) => setState(() => _expanded[key] = value),
-          title: Text(
-            '$title (${channels.length})',
-            style: const TextStyle(
-              fontWeight: FontWeight.w700,
-              fontSize: 15,
-              color: Colors.black87,
+  Widget _contactTile(String title, Channel channel) {
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => ChatScreen(channel: channel)),
+        );
+      },
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                title,
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+              ),
             ),
-          ),
-          children: channels.map((channel) {
-            final members = channel.state?.members ?? [];
-            final otherUser =
-                members.firstWhereOrNull((m) => m.userId != currentUserId)?.user;
-            final isGroup = channel.extraData['isGroup'] == true;
-            final displayName = isGroup
-                ? (channel.extraData['name'] ?? 'Group Chat').toString()
-                : (otherUser?.name ?? 'Chat');
-            final avatarUrl =
-                (channel.extraData['image'] ?? otherUser?.image ??
-                        'https://getstream.io/random_png/?id=${channel.id}')
-                    .toString();
-
-            final lastMessage = (channel.state?.messages.isNotEmpty ?? false)
-                ? channel.state!.messages.last
-                : null;
-
-            final timeText = lastMessage?.createdAt != null
-                ? _formatTime(lastMessage!.createdAt)
-                : '';
-
-            return ListTile(
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              leading: CircleAvatar(
-                radius: 26,
-                backgroundImage: NetworkImage(avatarUrl),
-              ),
-              title: Text(
-                displayName,
-                style: const TextStyle(
-                    fontWeight: FontWeight.w600, color: Colors.black87),
-              ),
-              subtitle: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      lastMessage?.text ?? 'No messages yet',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: Colors.grey, fontSize: 13),
-                    ),
-                  ),
-                  if (timeText.isNotEmpty)
-                    Text(
-                      ' • $timeText',
-                      style: const TextStyle(
-                          color: Colors.grey,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500),
-                    ),
-                ],
-              ),
-              onTap: () async {
-                await channel.watch();
-                await channel.query(
-                  state: true,
-                  watch: true,
-                  presence: true,
-                  messagesPagination: const PaginationParams(limit: 30),
-                );
-                if (!mounted) return;
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => ChatScreen(channel: channel),
-                  ),
-                );
-              },
-            );
-          }).toList(),
+            Icon(Icons.chevron_right, size: 18),
+          ],
         ),
       ),
     );
-  }
-
-  String _formatTime(DateTime time) {
-    final now = DateTime.now();
-    final difference = now.difference(time);
-    if (difference.inDays == 0) {
-      return '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
-    } else if (difference.inDays == 1) {
-      return 'Yesterday';
-    } else if (difference.inDays < 7) {
-      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      return days[time.weekday - 1];
-    } else {
-      return '${time.day}/${time.month}/${time.year}';
-    }
   }
 }
 
 class ChatScreen extends StatefulWidget {
   final Channel channel;
+
   const ChatScreen({super.key, required this.channel});
 
   @override
@@ -257,222 +164,348 @@ class ChatScreen extends StatefulWidget {
 
 class _ChatScreenState extends State<ChatScreen> {
   late Channel channel;
+  final TextEditingController _textController = TextEditingController();
+  File? selectedImage;
 
   @override
   void initState() {
     super.initState();
     channel = widget.channel;
-     // ✅ Listen to Stream’s internal delete event (from long-press “Delete”)
- 
-
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await channel.query(
-        state: true,
         watch: true,
-        presence: true,
+        state: true,
         messagesPagination: const PaginationParams(limit: 50),
       );
-
-      await _loadLocalMessages();
-      _listenForNewMessages();
-
       setState(() {});
     });
   }
 
-  Future<void> _loadLocalMessages() async {
-    final localMessages = await ChatDBHelper.getMessages(channel.cid!);
-    if (localMessages.isEmpty) return;
+  Future<void> pickImage() async {
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(source: ImageSource.gallery);
 
-    for (final m in localMessages) {
-      if (m['isSynced'] != 1) continue;
-
-      final msgId = m['messageId'] as String?;
-      final text = m['text'] as String? ?? '';
-      final attachmentsJson = m['attachments'];
-      List<Attachment> attachments = [];
-
-      if (attachmentsJson != null && attachmentsJson.toString().isNotEmpty) {
-        try {
-          final decoded = jsonDecode(attachmentsJson) as List;
-          attachments = decoded
-              .map((a) => Attachment.fromJson(a as Map<String, dynamic>))
-              .toList();
-        } catch (e) {
-          debugPrint('⚠️ Attachment decode failed: $e');
-        }
-      }
-
-      final alreadyInChannel =
-          channel.state?.messages.any((cm) => cm.id == msgId) ?? false;
-      if (alreadyInChannel) continue;
-
-      final msg = Message(
-        id: msgId,
-        text: text,
-        attachments: attachments,
-        user: channel.client.state.currentUser,
-        createdAt: DateTime.tryParse(m['createdAt'] ?? '') ?? DateTime.now(),
-      );
-
-      channel.state?.updateMessage(msg);
+    if (picked != null) {
+      selectedImage = File(picked.path);
+      setState(() {});
     }
   }
 
-  void _listenForNewMessages() {
-    channel.state?.messagesStream.listen((messages) async {
-      for (final msg in messages) {
-        if ((msg.text ?? '').isEmpty && msg.attachments.isEmpty) continue;
+  Future<void> _sendMessage() async {
+    final text = _textController.text.trim();
+    if (text.isEmpty && selectedImage == null) return;
 
-        final attachmentsJson =
-            jsonEncode(msg.attachments.map((a) => a.toJson()).toList());
+    List<Attachment> attachments = [];
 
-        await ChatDBHelper.insertMessage({
-          'messageId': msg.id,
-          'channelCid': channel.cid,
-          'userId': msg.user?.id ?? '',
-          'text': msg.text ?? '',
-          'attachments': attachmentsJson,
-          'createdAt': msg.createdAt.toIso8601String(),
-          'isSynced': 1,
-        });
-      }
-    });
-  }
-
-  Future<void> _onMessageSent(Message message) async {
-    final attachmentsJson =
-        jsonEncode(message.attachments.map((a) => a.toJson()).toList());
-
-    await ChatDBHelper.insertMessage({
-      'messageId': message.id,
-      'channelCid': channel.cid,
-      'userId': message.user?.id ?? '',
-      'text': message.text ?? '',
-      'attachments': attachmentsJson,
-      'createdAt': message.createdAt.toIso8601String(),
-      'isSynced': 1,
-    });
-  }
-
-  /// ✅ final-safe delete: try → if API says "pending", just show snack
-Future<void> safeDeleteMessage(Channel channel, Message message) async {
-  try {
-    final isPending = message.state == null ||
-        message.state!.isSending == true ||
-        message.state!.isFailed == true ||
-        message.id.startsWith('local-') ||
-        message.id.isEmpty;
-
-    if (isPending) {
-      debugPrint('⚠️ Pending message → delete locally only');
-      await ChatDBHelper.deleteMessage(message.id);
-      channel.state?.removeMessage(message);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('⚠️ Pending message deleted locally'),
-            backgroundColor: Colors.orange,
-          ),
-        );
-      }
-      return;
-    }
-
-    // ✅ Hard delete for server messages
-    await channel.deleteMessage(message, hard: true);
-    await ChatDBHelper.deleteMessage(message.id);
-    channel.state?.removeMessage(message);
-
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('✅ Message deleted permanently'),
-          backgroundColor: Colors.green,
+    if (selectedImage != null) {
+      attachments.add(
+        Attachment(
+          type: 'image',
+          extraData: {'local_path': selectedImage!.path},
         ),
       );
     }
-  } catch (e) {
-    debugPrint('❌ Delete failed: $e');
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Delete failed: $e')),
-      );
-    }
+
+    await channel.sendMessage(
+      Message(text: text.isNotEmpty ? text : null, attachments: attachments),
+    );
+
+    selectedImage = null;
+    _textController.clear();
+    setState(() {});
   }
-}
-
-
-
-
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
+    final channelName =
+        channel.extraData['name']?.toString() ?? channel.cid ?? "Chat";
+
     return StreamChannel(
       channel: channel,
       child: Scaffold(
-        appBar: const StreamChannelHeader(),
-        body: Column(
-          children: [
-            Expanded(
-  child: StreamMessageListView(
-    showFloatingDateDivider: true,
-    showConnectionStateTile: true,
-    onMessageTap: (message) {
-      if (message.isDeleted == true) return;
-
-      showModalBottomSheet(
-        context: context,
-        builder: (_) => SafeArea(
+        backgroundColor: Colors.white,
+        body: SafeArea(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             children: [
-              ListTile(
-                leading: const Icon(Icons.edit),
-                title: const Text('Edit Message'),
-                onTap: () => Navigator.pop(context),
+              //---------------- HEADER ----------------
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
+                decoration: const BoxDecoration(
+                  border: Border(bottom: BorderSide(color: Colors.black87)),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      t.chatTitle,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () => Navigator.pop(context),
+                      child: Row(
+                        children: [
+                          Text("Close", style: ThemeConfig.primary12large),
+                          SizedBox(width: 4),
+                          Icon(
+                            Icons.close,
+                            size: 18,
+                            color: ThemeConfig.appColor,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              ListTile(
-                leading: const Icon(Icons.copy),
-                title: const Text('Copy Message'),
-                onTap: () {
-                  Navigator.pop(context);
-                  Clipboard.setData(ClipboardData(text: message.text ?? ''));
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Copied to clipboard')),
-                  );
-                },
+
+              //---------------- SUB HEADER ----------------
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.arrow_back_ios,
+                      size: 16,
+                      color: Colors.grey,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      channelName,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              ListTile(
-                leading: const Icon(Icons.push_pin),
-                title: const Text('Pin to Conversation'),
-                onTap: () => Navigator.pop(context),
+
+              //---------------- MESSAGE LIST ----------------
+              Expanded(
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: ThemeConfig.whiteColor),
+                  ),
+                  child: StreamMessageListView(
+                    showFloatingDateDivider: true,
+
+                    messageBuilder: (context, details, messages, defaultMessageWidget) {
+                      final msg = details.message;
+                      if (msg.attachments.isNotEmpty) {
+                        final at = msg.attachments.first;
+
+                        // Local image preview
+                        if (at.extraData['local_path'] != null) {
+                          return Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Align(
+                              alignment: details.isMyMessage
+                                  ? Alignment.centerRight
+                                  : Alignment.centerLeft,
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(10),
+                                child: Image.file(
+                                  File(at.extraData['local_path'] as String),
+                                  width: 180,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                          );
+                        }
+                      }
+
+                      return Align(
+                        alignment: details.isMyMessage
+                            ? Alignment.centerRight
+                            : Alignment.centerLeft,
+                        child: Column(
+                          crossAxisAlignment: details.isMyMessage
+                              ? CrossAxisAlignment.end
+                              : CrossAxisAlignment.start,
+                          children: [
+                            //---------------- BUBBLE ----------------
+                            Container(
+                              margin: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 6,
+                              ),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 10,
+                              ),
+                              decoration: BoxDecoration(
+                                color: details.isMyMessage
+                                    ? const Color(0xff9ECFEF)
+                                    : Colors.white,
+                                borderRadius: BorderRadius.circular(12),
+                                border: details.isMyMessage
+                                    ? null
+                                    : Border.all(color: Colors.grey.shade300),
+                              ),
+                              child: Text(
+                                msg.text ?? "",
+                                style: TextStyle(
+                                  color: details.isMyMessage
+                                      ? Colors.white
+                                      : Colors.black87,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ),
+
+                            //---------------- TIME + NAME + DATE ----------------
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                left: 12,
+                                right: 12,
+                                bottom: 4,
+                              ),
+                              child: Text(
+                                "${_formatTimeAgo(msg.createdAt)} – ${msg.user?.name ?? ''} – ${_formatFullDate(msg.createdAt)}",
+                                style: TextStyle(
+                                  color: Colors.grey.shade600,
+                                  fontSize: 11,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
               ),
-              ListTile(
-                leading: const Icon(Icons.delete, color: Colors.red),
-                title: const Text('Delete Message'),
-                onTap: () async {
-                  Navigator.pop(context);
-                  await safeDeleteMessage(channel, message);
-                },
+
+              //---------------- INPUT BAR ----------------
+              Container(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+                decoration: const BoxDecoration(
+                  border: Border(top: BorderSide(color: Color(0xffe5e5e5))),
+                ),
+                child: Row(
+                  children: [
+                    GestureDetector(
+                      onTap: pickImage,
+                      child: Container(
+                        height: 46,
+                        width: 46,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          border: Border.all(color: Colors.grey.shade300),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Icon(
+                          Icons.attach_file,
+                          color: Colors.grey.shade700,
+                          size: 22,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(width: 10),
+
+                    Expanded(
+                      child: Container(
+                        height: 46,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.grey.shade300),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: TextField(
+                          controller: _textController,
+                          onChanged: (_) => setState(() {}),
+                          decoration: const InputDecoration(
+                            border: InputBorder.none,
+                            hintText: "Type your message...",
+                            hintStyle: TextStyle(color: Colors.grey),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(width: 10),
+
+                    GestureDetector(
+                      onTap: _sendMessage,
+                      child: Container(
+                        height: 46,
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        decoration: BoxDecoration(
+                          color: _textController.text.trim().isEmpty
+                              ? Colors.grey.shade300
+                              : Colors.blue,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Center(
+                          child: Text(
+                            "Send Message",
+                            style: TextStyle(
+                              color: _textController.text.trim().isEmpty
+                                  ? Colors.grey.shade600
+                                  : Colors.white,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
         ),
-      );
-    },
-  ),
-),
-
-            StreamMessageInput(
-              onMessageSent: (message) async {
-                await _onMessageSent(message);
-              },
-            ),
-          ],
-        ),
       ),
     );
+  }
+
+  // ---------------- TIME AGO ----------------
+  String _formatTimeAgo(DateTime time) {
+    final diff = DateTime.now().difference(time);
+
+    if (diff.inSeconds < 60) return "Just now";
+    if (diff.inMinutes < 60) return "${diff.inMinutes} minute ago";
+    if (diff.inHours < 24) return "${diff.inHours} hour ago";
+    if (diff.inDays < 7) return "${diff.inDays} day ago";
+
+    return "${time.day}/${time.month}/${time.year}";
+  }
+
+  // ---------------- FULL DATE ----------------
+  String _formatFullDate(DateTime time) {
+    final months = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
+
+    return "${time.day} ${months[time.month - 1]} ${time.year} "
+        "${time.hour.toString().padLeft(2, '0')}:"
+        "${time.minute.toString().padLeft(2, '0')}:"
+        "${time.second.toString().padLeft(2, '0')}";
   }
 }

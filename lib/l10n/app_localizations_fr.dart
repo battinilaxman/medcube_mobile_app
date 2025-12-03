@@ -88,10 +88,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notificationNext => 'Suivant';
 
   @override
-  String get tsCaseReference => 'Référence du dossier SN3846';
+  String get tsCaseReference => 'Référence du dossier';
 
   @override
-  String get tsTransportNumber => 'Transport #000000214';
+  String get tsTransportNumber => 'Transport';
 
   @override
   String get tsOverview => 'Aperçu du transport';
@@ -131,4 +131,124 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tsViewDetails => 'Voir les détails';
+
+  @override
+  String get profileTitle => 'Profil';
+
+  @override
+  String get profileGeneral => 'Général';
+
+  @override
+  String get profileEdit => 'Modifier le profil';
+
+  @override
+  String get profileLanguage => 'Langue';
+
+  @override
+  String get langEnglish => 'Anglais';
+
+  @override
+  String get langFrench => 'Français';
+
+  @override
+  String get profileNotifications => 'Notifications';
+
+  @override
+  String get profileApp => 'Application';
+
+  @override
+  String get profileAboutApp => 'À propos de l\'application';
+
+  @override
+  String get profileHelpSupport => 'Aide et support';
+
+  @override
+  String get profileLogout => 'Se déconnecter';
+
+  @override
+  String get profileLogoutConfirm => 'Êtes-vous sûr de vouloir vous déconnecter ?';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get editProfileTitle => 'Modifier le profil';
+
+  @override
+  String get editFullName => 'Nom complet';
+
+  @override
+  String get editEmail => 'E-mail';
+
+  @override
+  String get editPhoneNumber => 'Numéro de téléphone';
+
+  @override
+  String get editSaveChanges => 'Enregistrer les modifications';
+
+  @override
+  String get editProfileSuccess => 'Profil mis à jour avec succès';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsEmpty => 'Pas encore de notifications.';
+
+  @override
+  String get notificationsMarkAll => 'Tout marquer comme lu';
+
+  @override
+  String get notificationToday => 'Aujourd’hui';
+
+  @override
+  String get notificationYesterday => 'Hier';
+
+  @override
+  String get chatTitle => 'chatte';
+
+  @override
+  String get chatNoChatsYet => 'Pas encore de discussions';
+
+  @override
+  String get chatSectionDirect => 'Discussions directes';
+
+  @override
+  String get chatSectionGroup => 'Discussions de groupe';
+
+  @override
+  String get chatSectionRoleBased => 'Groupes par rôle';
+
+  @override
+  String get chatNoMessagesYet => 'Pas encore de messages';
+
+  @override
+  String get chatUnnamedDirect => 'Discussion';
+
+  @override
+  String get chatUnnamedGroup => 'Discussion de groupe';
+
+  @override
+  String get chatEditMessage => 'Modifier le message';
+
+  @override
+  String get chatCopyMessage => 'Copier le message';
+
+  @override
+  String get chatPinToConversation => 'Épingler à la conversation';
+
+  @override
+  String get chatDeleteMessage => 'Supprimer le message';
+
+  @override
+  String get chatCopiedToClipboard => 'Copié dans le presse-papiers';
+
+  @override
+  String get chatPendingDeleted => 'Message en attente supprimé localement';
+
+  @override
+  String get chatDeletedPermanently => 'Message supprimé définitivement';
+
+  @override
+  String get chatDeleteFailed => 'Échec de la suppression';
 }

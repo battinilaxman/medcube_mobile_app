@@ -2,8 +2,14 @@ class URLS {
   static String baseUrl = "https://hlflhhqkl5.execute-api.eu-north-1.amazonaws.com/";
 
   static String login = "QA/api/v1/login";
+  static String refresh = "QA/api/v1/refresh";
   static String forgetpassword = "QA/api/v1/forgetPassword";
   static String resetPassword = "QA/api/v1/resetPassword";
+  static String transports = "QA/api/v1/transports"; // NEW
+  static String profile = "QA/api/v1/users"; // NEW
+  static String transportDetails(String? id) => "QA/api/v1/transports/$id"; // NEW
+  static String logout = "QA/api/v1/logout";
+
   // static String notificationToken = "/notifications/register-device/";
   // static String verify_otp = "/accounts/verify-otp/";
   // static String tokenRefresh = "/accounts/refresh/";

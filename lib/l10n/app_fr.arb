@@ -29,8 +29,8 @@
   "notificationMessage": "Cela vous permettra de voir lorsque vous recevez de nouveaux messages.",
   "notificationNext": "Suivant",
 
-   "tsCaseReference": "Référence du dossier SN3846",
-  "tsTransportNumber": "Transport #000000214",
+   "tsCaseReference": "Référence du dossier",
+  "tsTransportNumber": "Transport",
 
   "tsOverview": "Aperçu du transport",
   "tsMedicalInformation": "Informations médicales",
@@ -47,6 +47,50 @@
   "tsPortableOxygen": "Oxygène portable",
 
   "tsEscortFlight": "Vol de l’escorte",
-  "tsViewDetails": "Voir les détails"
+  "tsViewDetails": "Voir les détails",
+  "profileTitle": "Profil",
+  "profileGeneral": "Général",
+  "profileEdit": "Modifier le profil",
+  "profileLanguage": "Langue",
+  "langEnglish": "Anglais",
+  "langFrench": "Français",
+  "profileNotifications": "Notifications",
+  "profileApp": "Application",
+  "profileAboutApp": "À propos de l'application",
+  "profileHelpSupport": "Aide et support",
+  "profileLogout": "Se déconnecter",
+  "profileLogoutConfirm": "Êtes-vous sûr de vouloir vous déconnecter ?",
+  "cancel": "Annuler",
+  "editProfileTitle": "Modifier le profil",
+  "editFullName": "Nom complet",
+  "editEmail": "E-mail",
+  "editPhoneNumber": "Numéro de téléphone",
+  "editSaveChanges": "Enregistrer les modifications",
+  "editProfileSuccess": "Profil mis à jour avec succès",
+  "notificationsTitle": "Notifications",
+  "notificationsEmpty": "Pas encore de notifications.",
+  "notificationsMarkAll": "Tout marquer comme lu",
+  "notificationToday": "Aujourd’hui",
+  "notificationYesterday": "Hier",
+  "chatTitle": "chatte",
+  "chatNoChatsYet": "Pas encore de discussions",
+  "chatSectionDirect": "Discussions directes",
+  "chatSectionGroup": "Discussions de groupe",
+  "chatSectionRoleBased": "Groupes par rôle",
+  "chatNoMessagesYet": "Pas encore de messages",
+  "chatUnnamedDirect": "Discussion",
+  "chatUnnamedGroup": "Discussion de groupe",
+  "chatEditMessage": "Modifier le message",
+  "chatCopyMessage": "Copier le message",
+  "chatPinToConversation": "Épingler à la conversation",
+  "chatDeleteMessage": "Supprimer le message",
+  "chatCopiedToClipboard": "Copié dans le presse-papiers",
+  "chatPendingDeleted": "Message en attente supprimé localement",
+  "chatDeletedPermanently": "Message supprimé définitivement",
+  "chatDeleteFailed": "Échec de la suppression"
+
+
+
+
 
 }

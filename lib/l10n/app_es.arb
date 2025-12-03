@@ -1,0 +1,99 @@
+{
+  "welcome": "Bienvenido",
+  "loginSubtitle": "Inicia sesión usando las credenciales que creaste en la plataforma MedCube.",
+  "emailHint": "Tu correo electrónico",
+  "passwordHint": "Tu contraseña",
+  "forgotPassword": "¿Olvidaste tu contraseña?",
+  "nextButton": "Siguiente",
+
+  "fpTitle": "¿Olvidaste tu contraseña?",
+  "fpSubtitle": "Ingresa tu correo registrado. Te enviaremos un código de verificación.",
+  "fpEmailhint": "Ingresa tu correo electrónico",
+  "fpSendotp": "Enviar código",
+
+  "rpTitle": "Crear nueva contraseña",
+  "rpSubtitle": "Ingresa el código enviado a {email}",
+
+  "rpNewPasswordHint": "Ingresa la nueva contraseña",
+  "rpConfirmPasswordHint": "Confirmar contraseña",
+  "rpContinue": "Continuar",
+
+  "homeWelcome": "¡Bienvenido {name}!",
+  "homeAcceptedTransport": "Has aceptado un transporte:",
+  "homeRequestedTransport": "Se te ha solicitado un transporte:",
+
+  "navHome": "Inicio",
+  "navTransports": "Transportes",
+  "navMessages": "Mensajes",
+
+  "notificationTitle": "Notificaciones",
+  "notificationEnable": "Por favor habilita las notificaciones en tu teléfono.",
+  "notificationMessage": "Esto te permitirá ver cuándo recibes nuevos mensajes.",
+  "notificationNext": "Siguiente",
+
+  "tsCaseReference": "Referencia del caso",
+  "tsTransportNumber": "Transporte",
+
+  "tsOverview": "Resumen del transporte",
+  "tsMedicalInformation": "Información médica",
+  "tsRepatriationInformation": "Información de repatriación",
+  "tsTravelPlan": "Plan de viaje",
+
+  "tsMissionTimeline": "Línea de tiempo de la misión:",
+  "tsInProgress": "EN PROGRESO (10%)",
+  "tsEscortFlying": "El escolta está volando hacia la ciudad de recogida",
+
+  "tsUpdate": "Actualizar",
+  "tsEscort": "Escolta",
+  "tsEscortName": "John Connor (Enfermero escolta)",
+  "tsPortableOxygen": "Oxígeno portátil",
+
+  "tsEscortFlight": "Vuelo del escolta",
+  "tsViewDetails": "Ver detalles",
+
+  "profileTitle": "Perfil",
+  "profileGeneral": "General",
+  "profileEdit": "Editar perfil",
+  "profileLanguage": "Idioma",
+  "langEnglish": "Inglés",
+  "langFrench": "Francés",
+  "langSpanish": "Español",
+
+  "profileNotifications": "Notificaciones",
+  "profileApp": "Aplicación",
+  "profileAboutApp": "Acerca de la aplicación",
+  "profileHelpSupport": "Ayuda y soporte",
+  "profileLogout": "Cerrar sesión",
+  "profileLogoutConfirm": "¿Estás seguro de que deseas cerrar sesión?",
+  "cancel": "Cancelar",
+
+  "editProfileTitle": "Editar perfil",
+  "editFullName": "Nombre completo",
+  "editEmail": "Correo electrónico",
+  "editPhoneNumber": "Número de teléfono",
+  "editSaveChanges": "Guardar cambios",
+  "editProfileSuccess": "Perfil actualizado exitosamente",
+
+  "notificationsTitle": "Notificaciones",
+  "notificationsEmpty": "Aún no hay notificaciones.",
+  "notificationsMarkAll": "Marcar todo como leído",
+  "notificationToday": "Hoy",
+  "notificationYesterday": "Ayer",
+
+  "chatTitle": "Chats",
+  "chatNoChatsYet": "Aún no hay chats",
+  "chatSectionDirect": "Chats directos",
+  "chatSectionGroup": "Chats grupales",
+  "chatSectionRoleBased": "Grupos basados en roles",
+  "chatNoMessagesYet": "Aún no hay mensajes",
+  "chatUnnamedDirect": "Chat",
+  "chatUnnamedGroup": "Chat grupal",
+  "chatEditMessage": "Editar mensaje",
+  "chatCopyMessage": "Copiar mensaje",
+  "chatPinToConversation": "Fijar a la conversación",
+  "chatDeleteMessage": "Eliminar mensaje",
+  "chatCopiedToClipboard": "Copiado al portapapeles",
+  "chatPendingDeleted": "Mensaje pendiente eliminado localmente",
+  "chatDeletedPermanently": "Mensaje eliminado permanentemente",
+  "chatDeleteFailed": "Error al eliminar"
+}

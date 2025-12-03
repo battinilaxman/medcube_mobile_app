@@ -88,10 +88,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationNext => 'Next';
 
   @override
-  String get tsCaseReference => 'Case Reference SN3846';
+  String get tsCaseReference => 'Case Reference';
 
   @override
-  String get tsTransportNumber => 'Transport #000000214';
+  String get tsTransportNumber => 'Transport';
 
   @override
   String get tsOverview => 'Transport Overview';
@@ -131,4 +131,124 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tsViewDetails => 'View Details';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileGeneral => 'General';
+
+  @override
+  String get profileEdit => 'Edit Profile';
+
+  @override
+  String get profileLanguage => 'Language';
+
+  @override
+  String get langEnglish => 'English';
+
+  @override
+  String get langFrench => 'French';
+
+  @override
+  String get profileNotifications => 'Notifications';
+
+  @override
+  String get profileApp => 'App';
+
+  @override
+  String get profileAboutApp => 'About App';
+
+  @override
+  String get profileHelpSupport => 'Help & Support';
+
+  @override
+  String get profileLogout => 'Logout';
+
+  @override
+  String get profileLogoutConfirm => 'Are you sure you want to logout?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get editProfileTitle => 'Edit Profile';
+
+  @override
+  String get editFullName => 'Full Name';
+
+  @override
+  String get editEmail => 'Email';
+
+  @override
+  String get editPhoneNumber => 'Phone Number';
+
+  @override
+  String get editSaveChanges => 'Save Changes';
+
+  @override
+  String get editProfileSuccess => 'Profile Updated Successfully';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsEmpty => 'No notifications yet.';
+
+  @override
+  String get notificationsMarkAll => 'Mark all as read';
+
+  @override
+  String get notificationToday => 'Today';
+
+  @override
+  String get notificationYesterday => 'Yesterday';
+
+  @override
+  String get chatTitle => 'Chats';
+
+  @override
+  String get chatNoChatsYet => 'No chats yet';
+
+  @override
+  String get chatSectionDirect => 'Direct Chats';
+
+  @override
+  String get chatSectionGroup => 'Group Chats';
+
+  @override
+  String get chatSectionRoleBased => 'Role-Based Groups';
+
+  @override
+  String get chatNoMessagesYet => 'No messages yet';
+
+  @override
+  String get chatUnnamedDirect => 'Chat';
+
+  @override
+  String get chatUnnamedGroup => 'Group Chat';
+
+  @override
+  String get chatEditMessage => 'Edit Message';
+
+  @override
+  String get chatCopyMessage => 'Copy Message';
+
+  @override
+  String get chatPinToConversation => 'Pin to Conversation';
+
+  @override
+  String get chatDeleteMessage => 'Delete Message';
+
+  @override
+  String get chatCopiedToClipboard => 'Copied to clipboard';
+
+  @override
+  String get chatPendingDeleted => 'Pending message deleted locally';
+
+  @override
+  String get chatDeletedPermanently => 'Message deleted permanently';
+
+  @override
+  String get chatDeleteFailed => 'Delete failed';
 }

@@ -1,23 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:medcub/core/const_img.dart';
+import 'package:medcub/core/routes.dart';
 import 'package:medcub/core/theme.dart';
-import 'package:medcub/modules/home/view/home_view.dart';
+import 'package:medcub/main.dart';
+import 'package:medcub/main_navigation.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 // Import localization
 import 'package:medcub/l10n/app_localizations.dart';
 
-class NotificationScreen extends StatefulWidget {
-  final StreamChatClient client;
+class NotificationPermissionScreen extends StatefulWidget {
+  final StreamChatClient? client;
 
-  const NotificationScreen({super.key, required this.client});
+  const NotificationPermissionScreen({super.key, required this.client});
 
   @override
-  State<NotificationScreen> createState() => _NotificationScreenState();
+  State<NotificationPermissionScreen> createState() => _NotificationPermissionScreenState();
 }
 
-class _NotificationScreenState extends State<NotificationScreen> {
+class _NotificationPermissionScreenState extends State<NotificationPermissionScreen> {
   @override
   void initState() {
     super.initState();
@@ -99,25 +101,24 @@ class _NotificationScreenState extends State<NotificationScreen> {
             ),
 
             SizedBox(height: h * 0.04),
+            
 
             // NEXT BUTTON
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 28),
               child: GestureDetector(
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => HomeScreen(client: widget.client),
-                    ),
+                  NavigationService().navigatePage(
+                    MainTabs(client: widget.client!), // ⭐ GLOBAL FIX
+                    replaceAll: true,
                   );
                 },
                 child: Container(
                   height: h * 0.07,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(40),
-                    color: ThemeConfig.appColorLight,
+                  borderRadius: BorderRadius.circular(40),
+                  color: ThemeConfig.appColorLight,
                   ),
                   child: Center(
                     child: Text(
@@ -157,3 +158,5 @@ class CurveClipper extends CustomClipper<Path> {
   @override
   bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }
+
+

@@ -9,7 +9,6 @@ import 'package:medcub/l10n/app_localizations.dart';
 import 'package:medcub/modules/auth/views/Notification_permission_screen.dart';
 import 'package:medcub/modules/forgetpassword/view/forgetpassword.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
-
 import '../data/auth_provider.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -25,7 +24,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   String? emailError;
   String? passwordError;
   bool _isPasswordVisible = false;
-
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
@@ -52,17 +50,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return emailRegex.hasMatch(email);
   }
 
-  bool isStrongPassword(String password) {
-    final passRegex = RegExp(
-      r'^(?=.*?[A-Z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$',
-    );
-    return passRegex.hasMatch(password);
-  }
-
   void validateForm() {
     final email = emailController.text.trim();
     final password = passwordController.text;
 
+    // Email validation
     if (email.isEmpty) {
       emailError = null;
     } else if (!isValidEmail(email)) {
@@ -71,38 +63,38 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       emailError = null;
     }
 
-    if (password.isEmpty) {
-      passwordError = null;
-    } else if (!isStrongPassword(password)) {
-      passwordError = "Min 8 chars, 1 capital, 1 number, 1 special";
-    } else {
-      passwordError = null;
-    }
+    // 🔥 No password rules
+    passwordError = null;
 
+    // Button should activate if:
+    //  email is valid AND password is NOT empty
     setState(() {
-      isButtonActive = isValidEmail(email) && isStrongPassword(password);
+      isButtonActive = isValidEmail(email) && password.isNotEmpty;
     });
   }
-void showMessage(BuildContext context, String message, {bool isError = true}) {
-  final snackBar = SnackBar(
-    content: Text(
-      message,
-      style: const TextStyle(color: Colors.white, fontSize: 14),
-    ),
-    backgroundColor: isError ? Colors.red : Colors.green,
-    behavior: SnackBarBehavior.floating,
-    margin: const EdgeInsets.all(16),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-    duration: const Duration(seconds: 2),
-  );
 
-  ScaffoldMessenger.of(context).showSnackBar(snackBar);
-}
+  void showMessage(
+    BuildContext context,
+    String message, {
+    bool isError = true,
+  }) {
+    final snackBar = SnackBar(
+      content: Text(
+        message,
+        style: const TextStyle(color: Colors.white, fontSize: 14),
+      ),
+      backgroundColor: isError ? Colors.red : Colors.green,
+      behavior: SnackBarBehavior.floating,
+      margin: const EdgeInsets.all(16),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      duration: const Duration(seconds: 2),
+    );
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-
     final h = MediaQuery.of(context).size.height;
     final auth = ref.read(authNotifierProvider.notifier);
 
@@ -126,28 +118,21 @@ void showMessage(BuildContext context, String message, {bool isError = true}) {
                 ),
               ),
             ),
-
             SizedBox(height: h * 0.05),
-
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
                 children: [
                   Image.asset(Images.medcubelogo, height: 70),
-
                   SizedBox(height: h * 0.05),
                   Text(t.welcome, style: ThemeConfig.primary30large),
-
                   SizedBox(height: h * 0.02),
-
                   Text(
                     t.loginSubtitle,
                     textAlign: TextAlign.center,
                     style: ThemeConfig.black14medium,
                   ),
-
                   SizedBox(height: h * 0.03),
-
                   TextField(
                     controller: emailController,
                     decoration: InputDecoration(
@@ -168,15 +153,13 @@ void showMessage(BuildContext context, String message, {bool isError = true}) {
                       ),
                     ),
                   ),
-
                   SizedBox(height: h * 0.02),
-
                   TextField(
                     controller: passwordController,
                     obscureText: !_isPasswordVisible,
                     decoration: InputDecoration(
                       hintText: t.passwordHint,
-                      errorText: passwordError,
+                      errorText: null,
                       filled: true,
                       fillColor: ThemeConfig.whiteColor,
                       contentPadding: const EdgeInsets.symmetric(
@@ -190,7 +173,6 @@ void showMessage(BuildContext context, String message, {bool isError = true}) {
                           width: 1,
                         ),
                       ),
-
                       // 👇 Added visibility toggle
                       suffixIcon: IconButton(
                         icon: Icon(
@@ -207,7 +189,7 @@ void showMessage(BuildContext context, String message, {bool isError = true}) {
                       ),
                     ),
                   ),
-
+                  //✔---------------- LANGUAGE DROPDOWN ----------------
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
@@ -224,8 +206,7 @@ void showMessage(BuildContext context, String message, {bool isError = true}) {
                       ),
                     ),
                   ),
-
-                  // LANGUAGE DROPDOWN
+                  //✔---------------- LANGUAGE DROPDOWN ----------------
                   Align(
                     alignment: Alignment.centerRight,
                     child: DropdownButton<Locale>(
@@ -241,6 +222,10 @@ void showMessage(BuildContext context, String message, {bool isError = true}) {
                           value: Locale('fr'),
                           child: Text("French"),
                         ),
+                        DropdownMenuItem(
+                          value: Locale('es'),
+                          child: Text("Spanish"),
+                        ),
                       ],
                       onChanged: (value) {
                         if (value != null) {
@@ -249,31 +234,35 @@ void showMessage(BuildContext context, String message, {bool isError = true}) {
                       },
                     ),
                   ),
-
                   SizedBox(height: h * 0.02),
-
                   // NEXT BUTTON
                   GestureDetector(
-                   onTap: () async {
-  if (!isButtonActive) return;
+                    onTap: () async {
+                      if (!isButtonActive) return;
 
-  final success = await auth.login(
-    emailController.text.trim(),
-    passwordController.text.trim(),
-  );
+                      try {
+                        final success = await auth.login(
+                          emailController.text.trim(),
+                          passwordController.text.trim(),
+                        );
 
-  if (success) {
-    showMessage(context, "Login Successful", isError: false);
-
-    NavigationService().navigatePage(
-      NotificationScreen(client: widget.client!),
-      replaceAll: true,
-    );
-  } else {
-    showMessage(context, "Incorrect email or password");
-  }
-},
-
+                        if (success) {
+                          showMessage(
+                            context,
+                            "Login Successful",
+                            isError: false,
+                          );
+                          NavigationService().navigatePage(
+                            NotificationPermissionScreen(
+                              client: widget.client!,
+                            ),
+                            replaceAll: true,
+                          );
+                        }
+                      } catch (e) {
+                        showMessage(context, e.toString());
+                      }
+                    },
 
                     child: Container(
                       height: h * 0.07,
@@ -301,7 +290,6 @@ void showMessage(BuildContext context, String message, {bool isError = true}) {
                 ],
               ),
             ),
-
             // SizedBox(height: h * 0.05),
           ],
         ),

@@ -44,21 +44,19 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
     confirmPassController.addListener(validateForm);
   }
 
-  bool isStrongPassword(String password) {
-    return RegExp(
-      r'^(?=.*?[A-Z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$',
-    ).hasMatch(password);
-  }
+  
 
   void validateForm() {
-    setState(() {
-      isButtonActive =
-          otpController.text.trim().length == 6 &&
-              isStrongPassword(newPassController.text.trim()) &&
-              newPassController.text.trim() ==
-                  confirmPassController.text.trim();
-    });
-  }
+  setState(() {
+    isButtonActive =
+        otpController.text.trim().length == 6 &&
+        newPassController.text.trim().isNotEmpty &&
+        confirmPassController.text.trim().isNotEmpty &&
+        newPassController.text.trim() ==
+            confirmPassController.text.trim();
+  });
+}
+
 
   @override
   Widget build(BuildContext context) {

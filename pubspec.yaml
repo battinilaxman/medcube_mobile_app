@@ -30,6 +30,9 @@ dependencies:
   fluttertoast: ^9.0.0
   flutter_localizations:
     sdk: flutter
+  connectivity_plus: ^7.0.0
+  shimmer: ^3.0.0
+  file_picker: ^10.3.7
   
 
 dev_dependencies:
@@ -42,7 +45,7 @@ flutter:
   generate: true
 
   assets:
-    - assest/images/
+    - assets/images/
 
 # Localization must be OUTSIDE flutter:
 l10n:

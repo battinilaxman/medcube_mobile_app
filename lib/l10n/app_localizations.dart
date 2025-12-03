@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
 
 // ignore_for_file: type=lint
@@ -92,6 +93,7 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
+    Locale('es'),
     Locale('fr')
   ];
 
@@ -248,13 +250,13 @@ abstract class AppLocalizations {
   /// No description provided for @tsCaseReference.
   ///
   /// In en, this message translates to:
-  /// **'Case Reference SN3846'**
+  /// **'Case Reference'**
   String get tsCaseReference;
 
   /// No description provided for @tsTransportNumber.
   ///
   /// In en, this message translates to:
-  /// **'Transport #000000214'**
+  /// **'Transport'**
   String get tsTransportNumber;
 
   /// No description provided for @tsOverview.
@@ -334,6 +336,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View Details'**
   String get tsViewDetails;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get profileGeneral;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get profileEdit;
+
+  /// No description provided for @profileLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get profileLanguage;
+
+  /// No description provided for @langEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get langEnglish;
+
+  /// No description provided for @langFrench.
+  ///
+  /// In en, this message translates to:
+  /// **'French'**
+  String get langFrench;
+
+  /// No description provided for @profileNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get profileNotifications;
+
+  /// No description provided for @profileApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get profileApp;
+
+  /// No description provided for @profileAboutApp.
+  ///
+  /// In en, this message translates to:
+  /// **'About App'**
+  String get profileAboutApp;
+
+  /// No description provided for @profileHelpSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & Support'**
+  String get profileHelpSupport;
+
+  /// No description provided for @profileLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get profileLogout;
+
+  /// No description provided for @profileLogoutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get profileLogoutConfirm;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @editProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfileTitle;
+
+  /// No description provided for @editFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get editFullName;
+
+  /// No description provided for @editEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get editEmail;
+
+  /// No description provided for @editPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get editPhoneNumber;
+
+  /// No description provided for @editSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get editSaveChanges;
+
+  /// No description provided for @editProfileSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Updated Successfully'**
+  String get editProfileSuccess;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet.'**
+  String get notificationsEmpty;
+
+  /// No description provided for @notificationsMarkAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get notificationsMarkAll;
+
+  /// No description provided for @notificationToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get notificationToday;
+
+  /// No description provided for @notificationYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get notificationYesterday;
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get chatTitle;
+
+  /// No description provided for @chatNoChatsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No chats yet'**
+  String get chatNoChatsYet;
+
+  /// No description provided for @chatSectionDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct Chats'**
+  String get chatSectionDirect;
+
+  /// No description provided for @chatSectionGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Chats'**
+  String get chatSectionGroup;
+
+  /// No description provided for @chatSectionRoleBased.
+  ///
+  /// In en, this message translates to:
+  /// **'Role-Based Groups'**
+  String get chatSectionRoleBased;
+
+  /// No description provided for @chatNoMessagesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get chatNoMessagesYet;
+
+  /// No description provided for @chatUnnamedDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get chatUnnamedDirect;
+
+  /// No description provided for @chatUnnamedGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Chat'**
+  String get chatUnnamedGroup;
+
+  /// No description provided for @chatEditMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Message'**
+  String get chatEditMessage;
+
+  /// No description provided for @chatCopyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Message'**
+  String get chatCopyMessage;
+
+  /// No description provided for @chatPinToConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin to Conversation'**
+  String get chatPinToConversation;
+
+  /// No description provided for @chatDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Message'**
+  String get chatDeleteMessage;
+
+  /// No description provided for @chatCopiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard'**
+  String get chatCopiedToClipboard;
+
+  /// No description provided for @chatPendingDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending message deleted locally'**
+  String get chatPendingDeleted;
+
+  /// No description provided for @chatDeletedPermanently.
+  ///
+  /// In en, this message translates to:
+  /// **'Message deleted permanently'**
+  String get chatDeletedPermanently;
+
+  /// No description provided for @chatDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete failed'**
+  String get chatDeleteFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
@@ -345,7 +587,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'es', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -357,6 +599,7 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
     case 'en': return AppLocalizationsEn();
+    case 'es': return AppLocalizationsEs();
     case 'fr': return AppLocalizationsFr();
   }
 
