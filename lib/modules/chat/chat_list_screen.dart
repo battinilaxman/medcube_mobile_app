@@ -6,6 +6,7 @@ import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:medcub/core/theme.dart';
 import 'package:medcub/l10n/app_localizations.dart';
 
+
 class ChannelListScreen extends StatefulWidget {
   final StreamChatClient client;
 
@@ -30,7 +31,7 @@ class _ChannelListScreenState extends State<ChannelListScreen> {
       id: 'alarm_center_chat',
       extraData: {
         "name": "Alarm Center",
-        "members": [me],
+        "members": [me]
       },
     );
 
@@ -39,7 +40,7 @@ class _ChannelListScreenState extends State<ChannelListScreen> {
       id: 'care4you_chat',
       extraData: {
         "name": "Care4You",
-        "members": [me],
+        "members": [me]
       },
     );
 
@@ -71,9 +72,7 @@ class _ChannelListScreenState extends State<ChannelListScreen> {
                       child: Text(
                         "Contacts:",
                         style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                        ),
+                            fontSize: 15, fontWeight: FontWeight.w600),
                       ),
                     ),
                     SizedBox(height: 12),
@@ -86,7 +85,7 @@ class _ChannelListScreenState extends State<ChannelListScreen> {
                           _contactTile("Care4You", care4youChannel),
                         ],
                       ),
-                    ),
+                    )
                   ],
                 ),
               ),
@@ -108,10 +107,8 @@ class _ChannelListScreenState extends State<ChannelListScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            t.chatTitle,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-          ),
+          Text(t.chatTitle,
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
           GestureDetector(
             onTap: () {},
             child: Row(
@@ -121,7 +118,7 @@ class _ChannelListScreenState extends State<ChannelListScreen> {
                 Icon(Icons.close, size: 18, color: ThemeConfig.appColor),
               ],
             ),
-          ),
+          )
         ],
       ),
     );
@@ -132,7 +129,9 @@ class _ChannelListScreenState extends State<ChannelListScreen> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => ChatScreen(channel: channel)),
+          MaterialPageRoute(
+            builder: (_) => ChatScreen(channel: channel),
+          ),
         );
       },
       child: Padding(
@@ -145,13 +144,19 @@ class _ChannelListScreenState extends State<ChannelListScreen> {
                 style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
               ),
             ),
-            Icon(Icons.chevron_right, size: 18),
+            Icon(Icons.chevron_right, size: 18)
           ],
         ),
       ),
     );
   }
 }
+
+
+
+
+
+
 
 class ChatScreen extends StatefulWidget {
   final Channel channel;
@@ -181,40 +186,51 @@ class _ChatScreenState extends State<ChatScreen> {
       setState(() {});
     });
   }
-
   Future<void> pickImage() async {
-    final picker = ImagePicker();
-    final picked = await picker.pickImage(source: ImageSource.gallery);
+  final picker = ImagePicker();
+  final picked = await picker.pickImage(source: ImageSource.gallery);
 
-    if (picked != null) {
-      selectedImage = File(picked.path);
-      setState(() {});
-    }
-  }
-
-  Future<void> _sendMessage() async {
-    final text = _textController.text.trim();
-    if (text.isEmpty && selectedImage == null) return;
-
-    List<Attachment> attachments = [];
-
-    if (selectedImage != null) {
-      attachments.add(
-        Attachment(
-          type: 'image',
-          extraData: {'local_path': selectedImage!.path},
-        ),
-      );
-    }
-
-    await channel.sendMessage(
-      Message(text: text.isNotEmpty ? text : null, attachments: attachments),
-    );
-
-    selectedImage = null;
-    _textController.clear();
+  if (picked != null) {
+    selectedImage = File(picked.path);
     setState(() {});
   }
+}
+
+
+  Future<void> _sendMessage() async {
+  final text = _textController.text.trim();
+
+  // If nothing to send
+  if (text.isEmpty && selectedImage == null) return;
+
+  List<Attachment> attachments = [];
+
+  if (selectedImage != null) {
+    final fileSize = await selectedImage!.length();
+
+    attachments.add(
+      Attachment(
+        type: 'image',
+        file: AttachmentFile(
+          path: selectedImage!.path,
+          size: fileSize,
+        ),
+      ),
+    );
+  }
+
+  await channel.sendMessage(
+    Message(
+      text: text.isNotEmpty ? text : null,
+      attachments: attachments,
+    ),
+  );
+
+  selectedImage = null;
+  _textController.clear();
+  setState(() {});
+}
+
 
   @override
   Widget build(BuildContext context) {
@@ -232,62 +248,41 @@ class _ChatScreenState extends State<ChatScreen> {
             children: [
               //---------------- HEADER ----------------
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 14,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 decoration: const BoxDecoration(
                   border: Border(bottom: BorderSide(color: Colors.black87)),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      t.chatTitle,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    Text(t.chatTitle,
+                        style: const TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.w700)),
                     GestureDetector(
                       onTap: () => Navigator.pop(context),
-                      child: Row(
+                      child:  Row(
                         children: [
-                          Text("Close", style: ThemeConfig.primary12large),
-                          SizedBox(width: 4),
-                          Icon(
-                            Icons.close,
-                            size: 18,
-                            color: ThemeConfig.appColor,
-                          ),
+                           Text("Close", style: ThemeConfig.primary12large),
+                            SizedBox(width: 4),
+                            Icon(Icons.close, size: 18, color: ThemeConfig.appColor),
                         ],
                       ),
-                    ),
+                    )
                   ],
                 ),
               ),
 
               //---------------- SUB HEADER ----------------
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 child: Row(
                   children: [
-                    const Icon(
-                      Icons.arrow_back_ios,
-                      size: 16,
-                      color: Colors.grey,
-                    ),
+                    const Icon(Icons.arrow_back_ios,
+                        size: 16, color: Colors.grey),
                     const SizedBox(width: 6),
-                    Text(
-                      channelName,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15,
-                      ),
-                    ),
+                    Text(channelName,
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w600, fontSize: 15)),
                   ],
                 ),
               ),
@@ -301,31 +296,9 @@ class _ChatScreenState extends State<ChatScreen> {
                   child: StreamMessageListView(
                     showFloatingDateDivider: true,
 
-                    messageBuilder: (context, details, messages, defaultMessageWidget) {
+                    messageBuilder:
+                        (context, details, messages, defaultMessageWidget) {
                       final msg = details.message;
-                      if (msg.attachments.isNotEmpty) {
-                        final at = msg.attachments.first;
-
-                        // Local image preview
-                        if (at.extraData['local_path'] != null) {
-                          return Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Align(
-                              alignment: details.isMyMessage
-                                  ? Alignment.centerRight
-                                  : Alignment.centerLeft,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(10),
-                                child: Image.file(
-                                  File(at.extraData['local_path'] as String),
-                                  width: 180,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
-                          );
-                        }
-                      }
 
                       return Align(
                         alignment: details.isMyMessage
@@ -339,13 +312,9 @@ class _ChatScreenState extends State<ChatScreen> {
                             //---------------- BUBBLE ----------------
                             Container(
                               margin: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
-                              ),
+                                  horizontal: 12, vertical: 6),
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 10,
-                              ),
+                                  horizontal: 12, vertical: 10),
                               decoration: BoxDecoration(
                                 color: details.isMyMessage
                                     ? const Color(0xff9ECFEF)
@@ -369,16 +338,11 @@ class _ChatScreenState extends State<ChatScreen> {
                             //---------------- TIME + NAME + DATE ----------------
                             Padding(
                               padding: const EdgeInsets.only(
-                                left: 12,
-                                right: 12,
-                                bottom: 4,
-                              ),
+                                  left: 12, right: 12, bottom: 4),
                               child: Text(
                                 "${_formatTimeAgo(msg.createdAt)} – ${msg.user?.name ?? ''} – ${_formatFullDate(msg.createdAt)}",
                                 style: TextStyle(
-                                  color: Colors.grey.shade600,
-                                  fontSize: 11,
-                                ),
+                                    color: Colors.grey.shade600, fontSize: 11),
                               ),
                             ),
                           ],
@@ -398,22 +362,20 @@ class _ChatScreenState extends State<ChatScreen> {
                 child: Row(
                   children: [
                     GestureDetector(
-                      onTap: pickImage,
-                      child: Container(
-                        height: 46,
-                        width: 46,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          border: Border.all(color: Colors.grey.shade300),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Icon(
-                          Icons.attach_file,
-                          color: Colors.grey.shade700,
-                          size: 22,
-                        ),
-                      ),
-                    ),
+  onTap: pickImage,
+  child: Container(
+    height: 46,
+    width: 46,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      border: Border.all(color: Colors.grey.shade300),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: Icon(Icons.attach_file,
+        color: Colors.grey.shade700, size: 22),
+  ),
+),
+
 
                     const SizedBox(width: 10),
 
@@ -429,10 +391,9 @@ class _ChatScreenState extends State<ChatScreen> {
                           controller: _textController,
                           onChanged: (_) => setState(() {}),
                           decoration: const InputDecoration(
-                            border: InputBorder.none,
-                            hintText: "Type your message...",
-                            hintStyle: TextStyle(color: Colors.grey),
-                          ),
+                              border: InputBorder.none,
+                              hintText: "Type your message...",
+                              hintStyle: TextStyle(color: Colors.grey)),
                         ),
                       ),
                     ),
@@ -489,18 +450,8 @@ class _ChatScreenState extends State<ChatScreen> {
   // ---------------- FULL DATE ----------------
   String _formatFullDate(DateTime time) {
     final months = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
+      "Jan","Feb","Mar","Apr","May","Jun",
+      "Jul","Aug","Sep","Oct","Nov","Dec"
     ];
 
     return "${time.day} ${months[time.month - 1]} ${time.year} "
